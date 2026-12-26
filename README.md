@@ -4,10 +4,9 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-orange?logo=scikit-learn)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/breast-cancer-logistic-regression/blob/main/notebooks/logistic_regression.ipynb)
 
 > **Can a model learn to distinguish a benign tumour from a malignant one?**  
-> This project builds a Logistic Regression classifier on the Breast Cancer Wisconsin dataset — achieving **~97% accuracy** on the test set.
+> This project builds a Logistic Regression classifier on the Breast Cancer Wisconsin dataset — achieving **97.4% accuracy** in 5-fold cross-validation.
 
 ---
 
@@ -18,7 +17,7 @@
 | **Dataset** | [Breast Cancer Wisconsin (Diagnostic)](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html) |
 | **Task** | Binary Classification (Benign vs Malignant) |
 | **Algorithm** | Logistic Regression |
-| **Test Accuracy** | ~97% |
+| **Accuracy** | 97.4% (5-fold cross-validation) |
 | **Features** | 30 numeric features from digitized cell nuclei images |
 | **Samples** | 569 (357 benign, 212 malignant) |
 
@@ -37,16 +36,12 @@
 ## 📁 Project Structure
 
 ```
-breast-cancer-logistic-regression/
+Logistic_Regression_in_python/
+├── main.py                         # Desktop app (Kivy)
 ├── src/
-│   └── logistic_regression.py      # Main training & evaluation script
-├── notebooks/
-│   └── logistic_regression.ipynb   # Step-by-step walkthrough (Google Colab)
-├── results/
-│   ├── confusion_matrix.png        # Auto-generated on first run
-│   └── feature_importance.png      # Auto-generated on first run
+│   └── logistic_regression.py      # Training, evaluation and charts
+├── results/                        # Saved charts
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
@@ -57,8 +52,8 @@ breast-cancer-logistic-regression/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/breast-cancer-logistic-regression.git
-cd breast-cancer-logistic-regression
+git clone https://github.com/KanishkPatel0206/Logistic_Regression_in_python.git
+cd Logistic_Regression_in_python
 ```
 
 ### 2. Set up a virtual environment
@@ -83,7 +78,7 @@ python src/logistic_regression.py
 
 Plots will be saved to the `results/` folder automatically.
 
-> **Prefer notebooks?** Open `notebooks/logistic_regression.ipynb` in Jupyter or click the **Open in Colab** badge above.
+> To change the settings with sliders and see the charts live, run the desktop app: `python main.py`
 
 ---
 
@@ -110,12 +105,12 @@ Raw Data  →  Split (80/20)  →  StandardScaler  →  LogisticRegression  → 
 
 | Metric | Score |
 |---|---|
-| **Accuracy** | ~97% |
-| **Precision** | ~97% |
-| **Recall** | ~98% |
-| **F1 Score** | ~97% |
+| **Accuracy** | 98.2% (112 of 114 test samples) |
+| **Malignant cases found** | 41 of 42 (97.6%) |
+| **Benign cases found** | 71 of 72 (98.6%) |
+| **5-fold cross-validation accuracy** | 97.4% ± 1.7% |
 
-> *Results may vary slightly across runs due to random train/test splits.*
+> *Test split: 20%, `random_state=42`. The cross-validation figure is the fairer estimate, because it doesn't depend on one lucky split.*
 
 ### Confusion Matrix
 

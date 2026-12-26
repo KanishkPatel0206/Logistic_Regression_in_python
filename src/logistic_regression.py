@@ -238,3 +238,13 @@ def plot_cv_scores(cv_scores: list, save_path: str = None) -> bytes:
         data = _fig_to_bytes(fig)
         plt.close(fig)
     return data
+
+
+if __name__ == "__main__":
+    r = train_and_evaluate()
+    print(r["classification_report"])
+    print(f"Accuracy: {r['accuracy']:.1f}%   Cross-validation: {r['cv_mean']:.1f}% +/- {r['cv_std']:.1f}%")
+    plot_confusion_matrix(r["confusion_matrix"], "results/confusion_matrix.png")
+    plot_feature_importance(r["top_features"], "results/feature_importance.png")
+    plot_roc_curve(r["fpr"], r["tpr"], r["roc_auc"], "results/roc_curve.png")
+    print("Charts saved in results/")
